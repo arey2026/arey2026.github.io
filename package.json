@@ -1,10 +1,11 @@
 {
-  "name": "ajro-house-tienda",
+  "name": "reynaud-parfums-tienda",
   "private": true,
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "build:excel": "node scripts/build-excel.mjs",
     "build:pdf": "node scripts/create_decants_pdf.cjs",
+    "actualizar-respaldo": "node scripts/actualizar-respaldo.mjs",
     "serve": "node scripts/serve.mjs"
   },
   "dependencies": {

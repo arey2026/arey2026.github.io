@@ -1,5 +1,5 @@
 // =====================================================================
-// AJRO HOUSE · Plantilla Excel: definición de columnas, generación,
+// Reynaud Parfums · Plantilla Excel: definición de columnas, generación,
 // lectura y validación. Funciona igual en el navegador (panel admin) y
 // en Node (scripts/build-excel.mjs). Recibe la librería ExcelJS como
 // parámetro para no depender de cómo se cargó.
@@ -92,9 +92,9 @@ const MAX_ROWS = 2000;
 // ---------------------------------------------------------------------
 export function buildWorkbook(ExcelJS, products = [], { exportedAt = new Date(), example = false, markExport = true } = {}) {
   const wb = new ExcelJS.Workbook();
-  wb.creator = 'AJRO HOUSE';
+  wb.creator = 'Reynaud Parfums';
   wb.created = exportedAt;
-  wb.title = 'Inventario AJRO HOUSE';
+  wb.title = 'Inventario Reynaud Parfums';
 
   const ws = wb.addWorksheet('Inventario', {
     views: [{ state: 'frozen', xSplit: 2, ySplit: 1 }],
@@ -198,7 +198,7 @@ function toCellValue(col, v) {
 function buildInstructions(wb) {
   const ws = wb.addWorksheet('Instrucciones', { properties: { tabColor: { argb: BRAND.black } } });
   ws.columns = [{ width: 34 }, { width: 14 }, { width: 80 }, { width: 24 }];
-  const title = ws.addRow(['AJRO HOUSE · Instrucciones del inventario']);
+  const title = ws.addRow(['Reynaud Parfums · Instrucciones del inventario']);
   title.font = { bold: true, size: 18, color: { argb: BRAND.gold } };
   title.height = 30;
   ws.mergeCells('A1:D1');

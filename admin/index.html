@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <title>Panel administrativo | AJRO HOUSE</title>
+  <title>Panel administrativo | Reynaud Parfums</title>
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/admin.css">
 </head>
 <body>
@@ -19,7 +19,7 @@
   <!-- Falta configurar la base de datos -->
   <div class="screen center" id="view-setup" hidden>
     <div class="auth-card wide">
-      <img src="../assets/logo-ajro-house.webp" alt="AJRO HOUSE" width="140" height="106" class="auth-logo">
+      <img src="../assets/logo-reynaud.webp" alt="Reynaud Parfums" width="480" height="332" class="auth-logo">
       <h1>Configura la base de datos</h1>
       <p>El panel necesita una base de datos en la nube (Supabase) para guardar el inventario de forma segura y compartirlo entre dispositivos. Mientras tanto, la tienda muestra el catálogo de respaldo en modo de solo lectura.</p>
       <ol>
@@ -36,7 +36,7 @@
   <!-- Inicio de sesión -->
   <div class="screen center" id="view-login" hidden>
     <form class="auth-card" id="login-form" novalidate>
-      <img src="../assets/logo-ajro-house.webp" alt="AJRO HOUSE" width="140" height="106" class="auth-logo">
+      <img src="../assets/logo-reynaud.webp" alt="Reynaud Parfums" width="480" height="332" class="auth-logo">
       <h1>Panel administrativo</h1>
       <p class="muted">Acceso exclusivo para administradores.</p>
       <label class="field"><span>Correo electrónico</span><input type="email" id="login-email" autocomplete="username" required></label>
@@ -59,7 +59,7 @@
   <!-- Panel -->
   <div class="layout" id="view-panel" hidden>
     <aside class="sidebar" id="sidebar">
-      <img src="../assets/logo-ajro-house.webp" alt="AJRO HOUSE" width="110" height="83" class="side-logo">
+      <img src="../assets/logo-reynaud.webp" alt="Reynaud Parfums" width="480" height="332" class="side-logo">
       <nav class="tabs" role="tablist" aria-label="Secciones del panel">
         <button role="tab" data-tab="resumen" aria-selected="true">Resumen</button>
         <button role="tab" data-tab="productos">Productos</button>
@@ -184,7 +184,6 @@
             <h2>Plantilla</h2>
             <p class="muted">Archivo .xlsx vacío con columnas, listas desplegables, validaciones e instrucciones.</p>
             <button class="btn" type="button" data-action="download-template">Descargar plantilla</button>
-            <a class="link small" href="../plantilla/Inventario_Inicial_AJRO_HOUSE.xlsx" download>Inventario inicial (catálogo anterior, 93 perfumes)</a>
           </div>
           <div class="card action-card">
             <h2>Exportar</h2>

@@ -1,5 +1,5 @@
 -- =====================================================================
--- AJRO HOUSE · Esquema de base de datos (Supabase / PostgreSQL)
+-- Reynaud Parfums · Esquema de base de datos (Supabase / PostgreSQL)
 -- ---------------------------------------------------------------------
 -- Cómo usarlo: Supabase > SQL Editor > New query > pega TODO este
 -- archivo > Run. Se puede ejecutar más de una vez sin perder datos
@@ -424,7 +424,7 @@ begin
   end loop;
 
   loop
-    v_code := 'AJ-' || to_char(now(), 'YYMMDD') || '-' ||
+    v_code := 'RP-' || to_char(now(), 'YYMMDD') || '-' ||
               upper(substr(md5(random()::text || clock_timestamp()::text), 1, 4));
     exit when not exists (select 1 from public.orders where code = v_code);
   end loop;

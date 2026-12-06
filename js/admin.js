@@ -1,5 +1,5 @@
 // =====================================================================
-// AJRO HOUSE · Panel administrativo
+// Reynaud Parfums · Panel administrativo
 // Todas las operaciones se validan además en el servidor (RLS + funciones SQL).
 // =====================================================================
 import { CONFIG } from './config.js';
@@ -574,7 +574,7 @@ async function downloadTemplate(btn) {
     try {
       const ExcelJS = await loadExcelJS();
       const wb = buildWorkbook(ExcelJS, []);
-      downloadBlob(new Blob([await wb.xlsx.writeBuffer()]), 'Plantilla_Inventario_AJRO_HOUSE.xlsx');
+      downloadBlob(new Blob([await wb.xlsx.writeBuffer()]), 'Plantilla_Inventario_REYNAUD_PARFUMS.xlsx');
     } catch (e) { toast(e.message, 'error'); }
   });
 }
@@ -586,7 +586,7 @@ async function exportExcel(btn) {
       await refreshAll();
       const sorted = state.products.slice().sort((a, b) => a.sku.localeCompare(b.sku));
       const wb = buildWorkbook(ExcelJS, sorted, { exportedAt: new Date() });
-      downloadBlob(new Blob([await wb.xlsx.writeBuffer()]), `Inventario_AJRO_HOUSE_${today()}.xlsx`);
+      downloadBlob(new Blob([await wb.xlsx.writeBuffer()]), `Inventario_REYNAUD_PARFUMS_${today()}.xlsx`);
       toast(`Exportados ${sorted.length} perfumes.`, 'ok');
     } catch (e) { toast(e.message, 'error'); }
   });
@@ -622,7 +622,7 @@ async function handleImportFile(file) {
     state.importPlan = plan;
     renderImportPreview();
   } catch (e) {
-    box.innerHTML = `<div class="card error-card"><h2>No se pudo leer el archivo</h2><p>${h(e.message)}</p><p class="muted">Verifica que sea un archivo .xlsx guardado desde Excel y que use la plantilla de AJRO HOUSE.</p></div>`;
+    box.innerHTML = `<div class="card error-card"><h2>No se pudo leer el archivo</h2><p>${h(e.message)}</p><p class="muted">Verifica que sea un archivo .xlsx guardado desde Excel y que use la plantilla de Reynaud Parfums.</p></div>`;
   }
 }
 
@@ -720,7 +720,7 @@ async function backupJson(btn) {
         state.backend.listProducts(), state.backend.listMovements(100000), state.backend.listOrders(100000),
       ]);
       const blob = new Blob([JSON.stringify({ generado: new Date().toISOString(), products, movements, orders }, null, 1)], { type: 'application/json' });
-      downloadBlob(blob, `Copia_AJRO_HOUSE_${today()}.json`);
+      downloadBlob(blob, `Copia_REYNAUD_PARFUMS_${today()}.json`);
     } catch (e) { toast(e.message, 'error'); }
   });
 }

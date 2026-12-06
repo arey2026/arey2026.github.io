@@ -29,7 +29,7 @@ before(async () => {
 
 test('la plantilla tiene las hojas, encabezados, validaciones y formato de moneda', async () => {
   const wb = new ExcelJS.Workbook();
-  await wb.xlsx.load(readFileSync(new URL('../plantilla/Plantilla_Inventario_AJRO_HOUSE.xlsx', import.meta.url)));
+  await wb.xlsx.load(readFileSync(new URL('../plantilla/Plantilla_Inventario_REYNAUD_PARFUMS.xlsx', import.meta.url)));
   assert.deepEqual(wb.worksheets.map((w) => w.name), ['Inventario', 'Instrucciones', 'Listas']);
   const ws = wb.getWorksheet('Inventario');
   const headers = ws.getRow(1).values.slice(1);
@@ -42,7 +42,7 @@ test('la plantilla tiene las hojas, encabezados, validaciones y formato de moned
 });
 
 test('el inventario inicial (93 perfumes) se importa y aparece en el catálogo público', async () => {
-  const buf = readFileSync(new URL('../plantilla/Inventario_Inicial_AJRO_HOUSE.xlsx', import.meta.url));
+  const buf = readFileSync(new URL('./fixtures/inventario-inicial.xlsx', import.meta.url));
   const parsed = await parseWorkbook(ExcelJS, buf);
   assert.equal(parsed.errors.length, 0, JSON.stringify(parsed.errors.slice(0, 3)));
   assert.equal(parsed.rows.length, 93);

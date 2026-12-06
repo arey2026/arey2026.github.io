@@ -1,9 +1,9 @@
-/* AJRO HOUSE · Panel administrativo */
+/* Reynaud Parfums · Panel administrativo */
 :root {
   --bg: #0d0d0f; --surface: #16161a; --surface-2: #1e1e23; --line: rgba(201, 164, 92, 0.2); --line-soft: rgba(255, 255, 255, 0.08);
-  --gold: #c9a45c; --gold-2: #e2c48a; --text: #ebe6dc; --ivory: #f6f1e7; --muted: #9f998e;
+  --gold: #d2a863; --gold-2: #e2c48a; --text: #ebe6dc; --ivory: #f6f1e7; --muted: #9f998e;
   --ok: #7fbf8e; --warn: #e3b95f; --danger: #e07a6b; --radius: 12px;
-  --serif: 'Cormorant Garamond', Georgia, serif; --sans: 'Montserrat', system-ui, 'Segoe UI', Arial, sans-serif;
+  --serif: 'Marcellus', Georgia, serif; --sans: 'Hanken Grotesk', system-ui, 'Segoe UI', Arial, sans-serif;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }

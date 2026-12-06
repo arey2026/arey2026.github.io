@@ -47,10 +47,10 @@ export function sortProducts(list, sort, bestSellerRank = new Map()) {
     case 'name-desc': return arr.sort((a, b) => byName(b, a));
     case 'newest': return arr.sort((a, b) => (b.is_new - a.is_new) || String(b.created_at || '').localeCompare(String(a.created_at || '')) || byName(a, b));
     default: {
-      // Recomendados: disponibles primero, luego destacados, nuevos, más vendidos y nombre
+      // Recomendados: disponibles primero, luego destacados, nuevos, más vendidos y, por último, de mayor a menor precio
       const score = (p) => (p.status === 'Activo' && !isSoldOut(p) ? 8 : p.status === 'Próximamente' ? 2 : 0)
         + (p.featured ? 4 : 0) + (p.is_new ? 2 : 0) + (bestSellerRank.has(p.sku) ? 1 : 0);
-      return arr.sort((a, b) => score(b) - score(a) || byName(a, b));
+      return arr.sort((a, b) => score(b) - score(a) || Number(b.price_bottle) - Number(a.price_bottle) || byName(a, b));
     }
   }
 }

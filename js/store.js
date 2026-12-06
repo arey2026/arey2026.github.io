@@ -1,5 +1,5 @@
 // =====================================================================
-// AJRO HOUSE · Tienda pública
+// Reynaud Parfums · Tienda pública
 // =====================================================================
 import { CONFIG } from './config.js';
 import { getBackend, createStaticBackend } from './api.js';
@@ -76,8 +76,6 @@ function availabilityText(p, pres) {
   if (!pres) return { text: 'Consultar precio', cls: 'out' };
   if (pres.available === null) return { text: 'Consulta disponibilidad', cls: 'ask' };
   if (pres.available <= 0) return { text: 'Agotado', cls: 'out' };
-  if (pres.available === 1) return { text: '¡Última unidad!', cls: 'low' };
-  if (pres.available <= 3) return { text: `¡Últimas ${pres.available} unidades!`, cls: 'low' };
   return { text: 'Disponible', cls: 'ok' };
 }
 
@@ -87,8 +85,12 @@ function badgesHtml(p) {
   if (p.is_new) b.push('<span class="badge badge-new">Nuevo</span>');
   if (p.status === 'Próximamente') b.push('<span class="badge badge-soon">Próximamente</span>');
   else if (isSoldOut(p)) b.push('<span class="badge badge-out">Agotado</span>');
-  if (presentationsOf(p).some((x) => x.key !== 'botella')) b.push('<span class="badge badge-decant">Decant</span>');
   return b.join('');
+}
+
+/** "Eau de Parfum · 100 ml." -> "Eau de Parfum · 100 ml" (sin punto final en la tarjeta). */
+function describe(p) {
+  return String(p.description || '').replace(/\s*\.\s*$/, '');
 }
 
 function priceHtml(pres) {
@@ -108,7 +110,7 @@ function cardHtml(p) {
   <article class="card" data-sku="${h(p.sku)}">
     <div class="card-media">
       <button class="card-image" type="button" data-action="open" data-sku="${h(p.sku)}" aria-label="Ver detalles de ${h(p.name)}">
-        ${img ? `<img src="${h(img)}" alt="${h(p.name)}" loading="lazy" decoding="async" width="400" height="400">` : '<span class="no-image" aria-hidden="true">AJRO</span>'}
+        ${img ? `<img src="${h(img)}" alt="${h(p.name)}" loading="lazy" decoding="async" width="400" height="400">` : '<span class="no-image" aria-hidden="true">R</span>'}
       </button>
       <div class="badges">${badgesHtml(p)}</div>
       <button class="fav-btn${fav ? ' active' : ''}" type="button" data-action="fav" data-sku="${h(p.sku)}" aria-pressed="${fav}" aria-label="${fav ? 'Quitar de' : 'Agregar a'} favoritos: ${h(p.name)}">${ICONS.heart}</button>
@@ -116,25 +118,18 @@ function cardHtml(p) {
     <div class="card-body">
       <p class="card-brand">${h(p.brand)}</p>
       <h3 class="card-name"><button type="button" data-action="open" data-sku="${h(p.sku)}">${h(p.name)}</button></h3>
-      <p class="card-meta">${h(p.gender)} · ${h(p.perfume_type)}</p>
-      ${p.description ? `<p class="card-desc">${h(p.description)}</p>` : ''}
-      <div class="pres-options" role="group" aria-label="Presentación de ${h(p.name)}">
+      <p class="card-desc">${h(describe(p))}</p>
+      ${pres.length > 1 ? `<div class="pres-options" role="group" aria-label="Presentación de ${h(p.name)}">
         ${pres.map((x) => {
           const off = x.available !== null && x.available <= 0;
-          return `<button type="button" class="pres-btn${x.key === sel?.key ? ' selected' : ''}${off ? ' is-out' : ''}" data-action="pres" data-sku="${h(p.sku)}" data-key="${x.key}" aria-pressed="${x.key === sel?.key}" title="${off ? 'Agotado' : ''}">
-            <span>${x.short}</span><em>${money(x.price)}</em></button>`;
+          return `<button type="button" class="pres-btn${x.key === sel?.key ? ' selected' : ''}${off ? ' is-out' : ''}" data-action="pres" data-sku="${h(p.sku)}" data-key="${x.key}" aria-pressed="${x.key === sel?.key}"${off ? ' title="Agotado"' : ''}>${x.key === 'botella' ? 'Botella' : x.short}</button>`;
         }).join('')}
-      </div>
+      </div>` : ''}
       <div class="card-foot">
         <div class="card-price">${priceHtml(sel)}</div>
-        <span class="stock stock-${avail.cls}">${avail.text}</span>
+        ${avail.cls === 'ask' ? `<span class="stock">${avail.text}</span>` : ''}
       </div>
-      <div class="card-actions">
-        <button class="btn btn-gold btn-sm" type="button" data-action="add" data-sku="${h(p.sku)}" ${canBuy ? '' : 'disabled'}>
-          ${canBuy ? `${ICONS.bag} Agregar` : (p.status === 'Próximamente' ? 'Próximamente' : 'Agotado')}
-        </button>
-        <button class="btn btn-ghost btn-sm" type="button" data-action="open" data-sku="${h(p.sku)}">Detalles</button>
-      </div>
+      <button class="btn btn-add" type="button" data-action="add" data-sku="${h(p.sku)}" ${canBuy ? '' : 'disabled'} aria-label="${canBuy ? `Agregar ${h(p.name)} al carrito` : avail.text}">${canBuy ? 'Agregar' : avail.text}</button>
     </div>
   </article>`;
 }
@@ -235,48 +230,41 @@ function renderBrands() {
 // ---------------------------------------------------------------------
 // Página principal: estadísticas, categorías y secciones
 // ---------------------------------------------------------------------
-function renderHeroStats() {
-  const visible = state.products.filter((p) => p.status !== 'Inactivo');
-  const brands = new Set(visible.map((p) => p.brand)).size;
-  const decantPrices = visible.flatMap((p) => presentationsOf(p).filter((x) => x.key !== 'botella').map((x) => x.price));
-  const stats = [[visible.length, 'fragancias'], [brands, 'marcas']];
-  if (decantPrices.length) stats.push([money(Math.min(...decantPrices)), 'decants desde']);
-  $('#hero-stats').innerHTML = stats.map(([n, l]) => `<div><dt>${h(l)}</dt><dd>${h(n)}</dd></div>`).join('');
-}
-
 const CATEGORY_TILES = [
-  { label: 'Masculinos', hint: 'Fragancias para él', preset: { genders: ['Masculino'] }, image: 'assets/categoria-masculinos.webp' },
-  { label: 'Femeninos', hint: 'Fragancias para ella', preset: { genders: ['Femenino'] }, image: 'assets/categoria-femeninos.webp' },
-  { label: 'Unisex', hint: 'Para compartir', preset: { genders: ['Unisex'] } },
-  { label: 'Árabes', hint: 'Intensas y envolventes', preset: { types: ['Árabe'] } },
-  { label: 'Diseñador', hint: 'Las grandes casas', preset: { types: ['Diseñador'] } },
-  { label: 'Decants', hint: 'Prueba en 5 y 10 ml', preset: { presentation: '5ml' } },
+  { label: 'Masculinos', preset: { genders: ['Masculino'] } },
+  { label: 'Femeninos', preset: { genders: ['Femenino'] } },
+  { label: 'Unisex', preset: { genders: ['Unisex'] } },
+  { label: 'Árabes', preset: { types: ['Árabe'] } },
+  { label: 'Nicho', preset: { types: ['Nicho'] } },
+  { label: 'Decants', preset: { presentation: '5ml' } },
 ];
 
 function renderCategories() {
   const used = new Set();
-  const tiles = CATEGORY_TILES.map((t, i) => {
-    const f = { ...structuredClone(DEFAULT_FILTERS), ...t.preset };
-    const list = sortProducts(filterProducts(state.products, f), 'recommended');
+  $('#category-grid').innerHTML = CATEGORY_TILES.map((t, i) => {
+    const list = filterProducts(state.products, { ...structuredClone(DEFAULT_FILTERS), ...t.preset })
+      .sort((a, b) => Number(b.price_bottle) - Number(a.price_bottle));
     if (!list.length) return '';
-    let img = t.image || '';
-    if (!img) {
-      // Foto de un perfume de la categoría que no se haya usado en otra tarjeta
-      const pick = list.find((p) => p.image && !used.has(p.image) && p.status === 'Activo') || list.find((p) => p.image);
-      if (pick) { used.add(pick.image); img = imageOf(pick); }
-    }
-    return `<button type="button" class="category-tile reveal${t.image ? ' is-photo' : ''}" data-tile="${i}">
-      ${img ? `<img src="${h(img)}" alt="" loading="lazy" decoding="async">` : ''}
-      <span class="tile-text"><strong>${h(t.label)}</strong><small>${h(t.hint)} · ${list.length} ${list.length === 1 ? 'perfume' : 'perfumes'}</small></span>
-      <span class="tile-arrow" aria-hidden="true">${ICONS.arrow}</span>
+    const withPhoto = list.filter((p) => p.image && p.status === 'Activo');
+    const pick = withPhoto.find((p) => !used.has(p.sku)) || withPhoto[0];
+    if (pick) used.add(pick.sku);
+    return `<button type="button" class="category-tile" data-tile="${i}">
+      <span class="tile-media">${pick ? `<img src="${h(imageOf(pick))}" alt="" loading="lazy" decoding="async">` : ''}</span>
+      <strong>${h(t.label)}</strong><small>${list.length} ${list.length === 1 ? 'perfume' : 'perfumes'}</small>
     </button>`;
   }).join('');
-  $('#category-grid').innerHTML = tiles;
+}
+
+/** Índice de marcas de la A a la Z; cada una filtra el catálogo. */
+function renderBrandIndex() {
+  $('#brand-index').innerHTML = brandsOf(state.products).map(([b, n]) =>
+    `<button type="button" data-brand="${h(b)}">${h(b)}<sup aria-label="${n} ${n === 1 ? 'perfume' : 'perfumes'}">${n}</sup></button>`).join('');
 }
 
 function renderRails() {
   const active = state.products.filter((p) => p.status !== 'Inactivo');
   const rails = {
+    niche: { section: '#nicho', list: active.filter((p) => p.perfume_type === 'Nicho' && p.status === 'Activo') },
     featured: { section: '#destacados', list: active.filter((p) => p.featured) },
     offers: { section: '#ofertas', list: active.filter((p) => Number(p.discount_pct) > 0 && p.status === 'Activo') },
     new: { section: '#nuevos', list: active.filter((p) => p.is_new) },
@@ -284,7 +272,7 @@ function renderRails() {
   };
   Object.entries(rails).forEach(([key, { section, list }]) => {
     const el = $(section);
-    const items = key === 'best' ? list.slice(0, 8) : sortProducts(list, 'recommended').slice(0, 8);
+    const items = key === 'best' ? list.slice(0, 8) : sortProducts(list, 'recommended').slice(0, key === 'niche' ? 3 : 8);
     el.hidden = items.length === 0;
     $(`[data-rail="${key}"]`).innerHTML = items.map(cardHtml).join('');
   });
@@ -441,20 +429,23 @@ function openLayer(el) {
   $('#overlay').hidden = false;
   el.hidden = false;
   document.body.classList.add('no-scroll');
-  requestAnimationFrame(() => { el.classList.add('open'); $('#overlay').classList.add('open'); });
+  void el.offsetWidth; // aplica el estado inicial para que la transición se vea
+  el.classList.add('open');
+  $('#overlay').classList.add('open');
   const focusable = el.querySelector('button, [href], input, select');
   focusable?.focus({ preventScroll: true });
 }
 
 function closeLayers() {
+  if (!$('#overlay').classList.contains('open')) return;
   ['#cart-drawer', '#product-modal'].forEach((s) => {
     const el = $(s);
-    if (!el.hidden) { el.classList.remove('open'); setTimeout(() => { el.hidden = true; }, 250); }
+    if (!el.hidden) { el.classList.remove('open'); setTimeout(() => { if (!el.classList.contains('open')) el.hidden = true; }, 250); }
   });
   $('#filters-panel').classList.remove('open');
   $('#filters-toggle').setAttribute('aria-expanded', 'false');
   $('#overlay').classList.remove('open');
-  setTimeout(() => { $('#overlay').hidden = true; }, 250);
+  setTimeout(() => { if (!$('#overlay').classList.contains('open')) $('#overlay').hidden = true; }, 250);
   document.body.classList.remove('no-scroll');
   const url = new URL(location.href);
   if (url.searchParams.has('producto')) {
@@ -469,7 +460,7 @@ function openCart() {
   openLayer($('#cart-drawer'));
 }
 
-function openProduct(sku) {
+function openProduct(sku, qty = 1) {
   const p = state.bySku.get(sku);
   if (!p || p.status === 'Inactivo') return;
   const pres = presentationsOf(p);
@@ -479,16 +470,16 @@ function openProduct(sku) {
   const img = imageOf(p);
   const related = relatedProducts(p, state.products);
   const fav = state.favorites.has(p.sku);
-  const ask = waLink(`Hola, AJRO HOUSE. Quisiera más información sobre ${p.name} (${p.brand}).`);
+  const ask = waLink(`Hola, Reynaud Parfums. Quisiera más información sobre ${p.name} (${p.brand}).`);
   $('#product-content').innerHTML = `
     <div class="pm-grid">
-      <div class="pm-media">${img ? `<img src="${h(img)}" alt="${h(p.name)}">` : '<span class="no-image">AJRO</span>'}
+      <div class="pm-media">${img ? `<img src="${h(img)}" alt="${h(p.name)}">` : '<span class="no-image">R</span>'}
         <div class="badges">${badgesHtml(p)}</div></div>
       <div class="pm-info">
         <p class="card-brand">${h(p.brand)}</p>
         <h2 id="pm-name">${h(p.name)}</h2>
-        <p class="card-meta">${h(p.gender)} · ${h(p.perfume_type)}${p.bottle_ml ? ` · Botella de ${h(p.bottle_ml)} ml` : ''}</p>
-        ${p.description ? `<p class="pm-desc">${h(p.description)}</p>` : ''}
+        <p class="card-meta">${h(p.gender)} · ${h(p.perfume_type)}</p>
+        ${p.description ? `<p class="pm-desc">${h(describe(p))}</p>` : ''}
         <h3 class="pm-label">Presentación</h3>
         <div class="pm-pres" role="radiogroup" aria-label="Presentación">
           ${pres.map((x) => {
@@ -500,20 +491,20 @@ function openProduct(sku) {
         <div class="pm-buy">
           <div class="qty" role="group" aria-label="Cantidad">
             <button type="button" class="qty-btn" data-action="pm-qty" data-delta="-1" aria-label="Restar uno">${ICONS.minus}</button>
-            <span id="pm-qty">1</span>
+            <span id="pm-qty">${qty}</span>
             <button type="button" class="qty-btn" data-action="pm-qty" data-delta="1" aria-label="Sumar uno">${ICONS.plus}</button>
           </div>
-          <button class="btn btn-gold" type="button" data-action="pm-add" data-sku="${h(p.sku)}" ${canBuy ? '' : 'disabled'}>${canBuy ? `${ICONS.bag} Agregar al carrito` : avail.text}</button>
+          <button class="btn btn-dark" type="button" data-action="pm-add" data-sku="${h(p.sku)}" ${canBuy ? '' : 'disabled'}>${canBuy ? `${ICONS.bag} Agregar al carrito` : avail.text}</button>
           <button class="fav-btn inline${fav ? ' active' : ''}" type="button" data-action="fav" data-sku="${h(p.sku)}" aria-pressed="${fav}" aria-label="Favorito">${ICONS.heart}</button>
         </div>
-        <p class="pm-stock stock-${avail.cls}">${avail.text}</p>
         <a class="pm-ask" href="${h(ask)}" target="_blank" rel="noopener">${ICONS.whatsapp} Consultar por WhatsApp</a>
       </div>
     </div>
     ${related.length ? `<div class="pm-related"><h3>También te puede gustar</h3><div class="product-rail compact">${related.map(cardHtml).join('')}</div></div>` : ''}`;
   const modal = $('#product-modal');
   if (modal.hidden) openLayer(modal);
-  modal.querySelector('.modal-card').scrollTop = 0;
+  if (state.openSku !== p.sku) modal.querySelector('.modal-card').scrollTop = 0;
+  state.openSku = p.sku;
   const url = new URL(location.href);
   url.searchParams.set('producto', p.sku);
   history.replaceState(null, '', url.pathname + url.search + url.hash);
@@ -524,15 +515,19 @@ function openProduct(sku) {
 // ---------------------------------------------------------------------
 function bindEvents() {
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-action], [data-tile], [data-chip], .js-whatsapp');
+    const t = e.target.closest('[data-action], [data-tile], [data-chip], [data-brand], .js-whatsapp');
     if (!t) return;
     if (t.classList.contains('js-whatsapp')) {
       e.preventDefault();
-      window.open(waLink(t.dataset.waText || 'Hola, AJRO HOUSE.'), '_blank', 'noopener');
+      window.open(waLink(t.dataset.waText || 'Hola, Reynaud Parfums.'), '_blank', 'noopener');
       return;
     }
     if (t.dataset.tile !== undefined) {
       applyFilters(CATEGORY_TILES[Number(t.dataset.tile)].preset, { scroll: true, reset: true });
+      return;
+    }
+    if (t.dataset.brand !== undefined) {
+      applyFilters({ brand: t.dataset.brand }, { scroll: true, reset: true });
       return;
     }
     if (t.dataset.chip !== undefined) {
@@ -546,7 +541,7 @@ function bindEvents() {
       case 'fav': toggleFavorite(sku); break;
       case 'pres': state.selected.set(sku, key); refreshCards(sku); break;
       case 'add': { const p = state.bySku.get(sku); const sel = selectedPresentation(p); if (sel) addToCart(sku, sel.key); break; }
-      case 'pm-pres': state.selected.set(sku, key); refreshCards(sku); openProduct(sku); break;
+      case 'pm-pres': state.selected.set(sku, key); refreshCards(sku); openProduct(sku, Number($('#pm-qty').textContent)); break;
       case 'pm-qty': { const el = $('#pm-qty'); el.textContent = Math.min(20, Math.max(1, Number(el.textContent) + Number(t.dataset.delta))); break; }
       case 'pm-add': { const p = state.bySku.get(sku); const sel = selectedPresentation(p); if (sel) addToCart(sku, sel.key, Number($('#pm-qty').textContent)); break; }
       case 'qty': { const l = state.cart.find((i) => i.sku === sku && i.presentation === key); if (l) setQty(sku, key, l.qty + Number(t.dataset.delta)); break; }
@@ -554,6 +549,7 @@ function bindEvents() {
       case 'clear-cart': state.cart = []; saveCart(state.cart); updateCounters(); renderCart(); break;
       case 'close-cart-browse': closeLayers(); $('#catalogo').scrollIntoView({ behavior: 'smooth' }); break;
       case 'clear-filters': applyFilters({}, { reset: true }); break;
+      case 'niche': applyFilters({ types: ['Nicho'] }, { scroll: true, reset: true }); break;
       case 'reload': location.reload(); break;
       default: break;
     }
@@ -605,7 +601,7 @@ function bindEvents() {
     $('#filters-panel').classList.add('open');
     $('#filters-toggle').setAttribute('aria-expanded', 'true');
     $('#overlay').hidden = false;
-    requestAnimationFrame(() => $('#overlay').classList.add('open'));
+    $('#overlay').classList.add('open');
     document.body.classList.add('no-scroll');
   });
   $('#filters-close').addEventListener('click', closeLayers);
@@ -621,8 +617,7 @@ function bindEvents() {
     toggle.setAttribute('aria-expanded', 'false');
   }));
 
-  const header = $('.site-header');
-  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 10);
+  const onScroll = () => document.body.classList.toggle('at-top', window.scrollY < 260);
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
@@ -632,23 +627,9 @@ function bindEvents() {
   });
 }
 
-function setupReveal() {
-  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    $$('.reveal').forEach((el) => el.classList.add('is-visible'));
-    return;
-  }
-  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
-    if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
-  }), { rootMargin: '0px 0px -40px 0px' });
-  const observe = () => $$('.reveal:not(.is-visible)').forEach((el) => io.observe(el));
-  observe();
-  return observe;
-}
-
 // ---------------------------------------------------------------------
 // Carga de datos
 // ---------------------------------------------------------------------
-let observeReveal = () => {};
 
 async function loadProducts(silent = false) {
   try {
@@ -663,13 +644,12 @@ async function loadProducts(silent = false) {
       state.bestRank = new Map(best.map((b, i) => [b.sku, i]));
     } catch { state.bestRank = new Map(); }
     renderBrands();
-    renderHeroStats();
+    renderBrandIndex();
     renderCategories();
     renderRails();
     renderCatalog();
     renderCart();
     updateCounters();
-    observeReveal();
   } catch (e) {
     console.error(e);
     // Si la base de datos no responde (p. ej. proyecto en pausa), mostrar el
@@ -688,6 +668,8 @@ async function loadProducts(silent = false) {
 }
 
 async function init() {
+  const wa = CONFIG.WHATSAPP_NUMBER;
+  $('[data-wa-number]').textContent = `+${wa.slice(0, 3)} ${wa.slice(3, 7)}-${wa.slice(7)}`;
   $('#year').textContent = new Date().getFullYear();
   $('#menu-toggle').innerHTML = ICONS.menu;
   $('#search-shortcut').innerHTML = ICONS.search;
@@ -698,7 +680,6 @@ async function init() {
   $('.filters-icon').innerHTML = ICONS.filter;
   injectIcons();
   bindEvents();
-  observeReveal = setupReveal() || (() => {});
 
   state.backend = await getBackend();
   await loadProducts();

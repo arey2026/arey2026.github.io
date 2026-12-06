@@ -1,5 +1,5 @@
 // =====================================================================
-// AJRO HOUSE · Configuración pública del sitio
+// Reynaud Parfums · Configuración pública del sitio
 // ---------------------------------------------------------------------
 // SUPABASE_URL y SUPABASE_ANON_KEY se copian desde:
 //   Supabase > Project Settings > API  ("Project URL" y "anon public").
@@ -18,7 +18,7 @@ export const CONFIG = {
   WHATSAPP_NUMBER: '50496278653',
 
   STORAGE_BUCKET: 'product-images',
-  BUSINESS_NAME: 'AJRO HOUSE',
+  BUSINESS_NAME: 'Reynaud Parfums',
 
   // Alerta cuando el líquido para decants baja de esta cantidad (ml).
   LOW_DECANT_ML: 20,

@@ -1,3 +1,5 @@
+> **Nota (6 de diciembre de 2026):** el negocio ahora se llama **Reynaud Parfums**. Este informe se escribió con el nombre anterior; el funcionamiento del panel, el inventario y Excel es el mismo. La plantilla actual es `plantilla/Plantilla_Inventario_REYNAUD_PARFUMS.xlsx`.
+
 # AJRO HOUSE: informe de la transformación de la tienda
 
 **Fecha:** 20 de noviembre de 2026
