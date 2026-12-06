@@ -97,8 +97,8 @@ test('carrito: validación por producto, máximos y mensaje de WhatsApp', () => 
   assert.match(msg, /Pedido N\.º AJ-1/);
   assert.match(msg, /1\) Perfume A\n {3}Marca: Marca A\n {3}Presentación: Decant 10 ml\n {3}Cantidad: 1\n {3}Precio unitario: L\. 405\n {3}Subtotal: L\. 405/);
   assert.match(msg, /TOTAL DEL PEDIDO: L\. 3,555/);
-  const url = whatsappUrl('50496278653', msg);
-  assert.ok(url.startsWith('https://wa.me/50496278653?text='));
+  const url = whatsappUrl('50498018007', msg);
+  assert.ok(url.startsWith('https://wa.me/50498018007?text='));
   assert.ok(!url.includes('%250A'), 'los saltos de línea no quedan doblemente codificados');
   assert.equal(decodeURIComponent(url.split('text=')[1]), msg);
 });
