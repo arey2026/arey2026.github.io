@@ -5,3 +5,4 @@ Thumbs.db
 .claude/
 # Datos privados del negocio: no publicar en GitHub Pages
 REPORTE_DE_VENTAS*.xlsx
+proveedor/
