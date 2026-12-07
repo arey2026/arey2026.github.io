@@ -167,17 +167,22 @@ s { color: var(--muted); font-size: 14px; }
 select, .field input, .price-range input { height: 44px; border: 1px solid var(--line); border-radius: 0; background: var(--paper); color: var(--ink); padding: 0 10px; font-size: 15px; }
 .filters-toggle { display: none; }
 .filter-badge { background: var(--black); color: #fff; border-radius: 10px; min-width: 20px; height: 20px; line-height: 20px; font-size: 12px; text-align: center; }
-.catalog-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
-.filters-panel { position: sticky; top: calc(var(--header-h) + 20px); max-height: calc(100vh - var(--header-h) - 40px); overflow-y: auto; scrollbar-width: thin; padding-right: 6px; background: var(--paper); }
+.catalog-layout { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: clamp(28px, 3.4vw, 52px); align-items: start; }
+.filters-panel { position: sticky; top: calc(var(--header-h) + 20px); max-height: calc(100vh - var(--header-h) - 40px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #d8d4cc transparent; padding: 24px 22px; border: 1px solid var(--line); background: var(--paper); }
 .filters-panel-head { display: none; }
 .filters-panel-head h3 { font-size: 26px; }
-.filter-group { border: 0; margin: 0; padding: 0 0 24px; display: grid; gap: 4px; }
+.filter-group { border: 0; border-bottom: 1px solid var(--line); margin: 0 0 20px; padding: 0 0 20px; min-width: 0; display: grid; gap: 4px; }
 .filter-group legend { padding: 0; margin-bottom: 8px; font-weight: 600; font-size: 15px; }
 .filter-group select { width: 100%; }
 .check { display: flex; align-items: center; gap: 10px; min-height: 32px; font-size: 15px; cursor: pointer; }
-.check input { width: 17px; height: 17px; margin: 0; accent-color: var(--black); }
+.check input { appearance: none; -webkit-appearance: none; flex: none; display: grid; place-items: center; width: 20px; height: 20px; min-height: 0; margin: 0; padding: 0; border: 1px solid #8b867d; border-radius: 0; background: #fff; cursor: pointer; transition: background .15s, border-color .15s; }
+.check input[type="radio"] { border-radius: 50%; }
+.check:hover input { border-color: var(--black); }
+.check input:checked { background: var(--black); border-color: var(--black); }
+.check input[type="checkbox"]:checked::after { content: ""; width: 5px; height: 10px; margin-top: -3px; border: solid var(--gold); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.check input[type="radio"]:checked::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
 .price-range { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; color: var(--muted); }
-.price-range input { width: 100%; min-width: 0; }
+.filter-group .price-range input { width: 100%; min-width: 0; padding: 0 8px; font-size: 15px; }
 .filters-panel-foot { display: flex; gap: 10px; padding-bottom: 8px; }
 .filters-panel-foot .btn { flex: 1; min-height: 44px; padding: 0 12px; font-size: 14px; }
 .filters-panel-foot .filters-apply { display: none; }
@@ -297,7 +302,7 @@ select, .field input, .price-range input { height: 44px; border: 1px solid var(-
   .menu-open .main-nav { visibility: visible; opacity: 1; }
   .filters-toggle { display: inline-flex; min-height: 44px; padding: 0 18px; }
   .catalog-layout { grid-template-columns: minmax(0, 1fr); }
-  .filters-panel { position: fixed; inset: 0 auto 0 0; z-index: 90; width: min(360px, 90%); max-height: none; padding: 16px 22px; visibility: hidden; transform: translateX(-100%); transition: transform .3s var(--ease), visibility .3s; }
+  .filters-panel { position: fixed; inset: 0 auto 0 0; z-index: 90; width: min(360px, 90%); max-height: none; padding: 16px 22px; border: 0; visibility: hidden; transform: translateX(-100%); transition: transform .3s var(--ease), visibility .3s; }
   .filters-panel.open { transform: none; visibility: visible; }
   .filters-panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
   .filters-panel-foot .filters-apply { display: inline-flex; }
