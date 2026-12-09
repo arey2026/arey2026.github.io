@@ -207,6 +207,15 @@ select, .field input, .price-range input { height: 44px; border: 1px solid var(-
 .site-footer nav a { padding: 8px 0; }
 .site-footer nav a:hover { color: var(--gold); }
 .site-footer p { font-size: 14px; }
+.contact .social-title { margin: 40px 0 12px; color: var(--ink); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: 13px; }
+.social { display: flex; justify-content: center; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.social a { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid currentColor; transition: background .2s, color .2s, border-color .2s; }
+.social svg { width: 20px; height: 20px; }
+.social-dark a { color: var(--ink); }
+.social-dark a:hover { background: var(--black); border-color: var(--black); color: var(--gold); }
+.social-light { margin-top: -8px; }
+.social-light a { color: var(--gold); border-color: rgba(210, 168, 99, .45); }
+.social-light a:hover { background: var(--gold); border-color: var(--gold); color: var(--black); }
 .floating-whatsapp { position: fixed; right: 18px; bottom: 18px; z-index: 40; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: var(--black); color: #fff; border: 1px solid var(--gold); }
 .floating-whatsapp:hover { color: var(--gold); }
 .floating-whatsapp span { display: grid; }
