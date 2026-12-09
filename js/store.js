@@ -1,5 +1,5 @@
 // =====================================================================
-// Reynaud Parfums · Tienda pública
+// Kings Essence · Tienda pública
 // =====================================================================
 import { CONFIG } from './config.js';
 import { getBackend, createStaticBackend } from './api.js';
@@ -470,7 +470,7 @@ function openProduct(sku, qty = 1) {
   const img = imageOf(p);
   const related = relatedProducts(p, state.products);
   const fav = state.favorites.has(p.sku);
-  const ask = waLink(`Hola, Reynaud Parfums. Quisiera más información sobre ${p.name} (${p.brand}).`);
+  const ask = waLink(`Hola, Kings Essence. Quisiera más información sobre ${p.name} (${p.brand}).`);
   $('#product-content').innerHTML = `
     <div class="pm-grid">
       <div class="pm-media">${img ? `<img src="${h(img)}" alt="${h(p.name)}">` : '<span class="no-image">R</span>'}
@@ -519,7 +519,7 @@ function bindEvents() {
     if (!t) return;
     if (t.classList.contains('js-whatsapp')) {
       e.preventDefault();
-      window.open(waLink(t.dataset.waText || 'Hola, Reynaud Parfums.'), '_blank', 'noopener');
+      window.open(waLink(t.dataset.waText || 'Hola, Kings Essence.'), '_blank', 'noopener');
       return;
     }
     if (t.dataset.tile !== undefined) {

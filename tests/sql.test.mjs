@@ -107,7 +107,7 @@ test('no permite vender más líquido del disponible', async () => {
   // 10 x 10 ml = 100 ml exactos sí se permite
   const ok = await anon((tx) => one(tx, `select create_order($1::jsonb) as r`,
     [JSON.stringify([{ sku: 'ML-2', presentation: '10ml', qty: 10 }])]));
-  assert.ok(ok.r.code.startsWith('RP-'));
+  assert.ok(ok.r.code.startsWith('KE-'));
   // Dos pedidos pendientes que juntos superan el stock: el segundo no se puede confirmar
   const ok2 = await anon((tx) => one(tx, `select create_order($1::jsonb) as r`,
     [JSON.stringify([{ sku: 'ML-2', presentation: '5ml', qty: 1 }])]));

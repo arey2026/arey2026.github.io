@@ -1,5 +1,5 @@
 // =====================================================================
-// Reynaud Parfums · Configuración pública del sitio
+// Kings Essence · Configuración pública del sitio
 // ---------------------------------------------------------------------
 // SUPABASE_URL y SUPABASE_ANON_KEY se copian desde:
 //   Supabase > Project Settings > API  ("Project URL" y "anon public").
@@ -18,7 +18,7 @@ export const CONFIG = {
   WHATSAPP_NUMBER: '50498018007',
 
   STORAGE_BUCKET: 'product-images',
-  BUSINESS_NAME: 'Reynaud Parfums',
+  BUSINESS_NAME: 'Kings Essence',
 
   // Alerta cuando el líquido para decants baja de esta cantidad (ml).
   LOW_DECANT_ML: 20,

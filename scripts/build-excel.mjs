@@ -14,7 +14,7 @@ mkdirSync(join(root, 'plantilla'), { recursive: true });
 
 // 1) Plantilla vacía
 const empty = buildWorkbook(ExcelJS, []);
-await empty.xlsx.writeFile(join(root, 'plantilla', 'Plantilla_Inventario_REYNAUD_PARFUMS.xlsx'));
+await empty.xlsx.writeFile(join(root, 'plantilla', 'Plantilla_Inventario_KINGS_ESSENCE.xlsx'));
 
 // 2) Inventario inicial a partir de products.json
 const { products, notes } = migrateLegacy(loadLegacy(join(root, 'products.json')));

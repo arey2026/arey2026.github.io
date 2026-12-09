@@ -1,4 +1,4 @@
-# Reynaud Parfums · Tienda de perfumes
+# Kings Essence · Tienda de perfumes
 
 Sitio estático (GitHub Pages) con base de datos Supabase para inventario, pedidos y panel administrativo.
 

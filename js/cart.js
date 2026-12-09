@@ -74,7 +74,7 @@ export function maxQtyFor(items, sku, presentation, product) {
  * Mensaje de WhatsApp. `lines` puede venir del servidor (pedido registrado)
  * o del carrito local: {name, brand, label, qty, unit_price, subtotal}.
  */
-export function buildWhatsAppMessage({ lines, total, code, customer, note, businessName = 'Reynaud Parfums' }) {
+export function buildWhatsAppMessage({ lines, total, code, customer, note, businessName = 'Kings Essence' }) {
   const out = [];
   out.push(`Hola, ${businessName}. Me gustaría hacer el siguiente pedido:`);
   if (code) out.push(`Pedido N.º ${code}`);

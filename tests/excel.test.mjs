@@ -29,7 +29,7 @@ before(async () => {
 
 test('la plantilla tiene las hojas, encabezados, validaciones y formato de moneda', async () => {
   const wb = new ExcelJS.Workbook();
-  await wb.xlsx.load(readFileSync(new URL('../plantilla/Plantilla_Inventario_REYNAUD_PARFUMS.xlsx', import.meta.url)));
+  await wb.xlsx.load(readFileSync(new URL('../plantilla/Plantilla_Inventario_KINGS_ESSENCE.xlsx', import.meta.url)));
   assert.deepEqual(wb.worksheets.map((w) => w.name), ['Inventario', 'Instrucciones', 'Listas']);
   const ws = wb.getWorksheet('Inventario');
   const headers = ws.getRow(1).values.slice(1);

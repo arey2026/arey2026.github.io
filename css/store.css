@@ -1,5 +1,5 @@
 /* =====================================================================
-   Reynaud Parfums · Estilos de la tienda
+   Kings Essence · Estilos de la tienda
    Negro y dorado del logo para la marca; fondo claro para los perfumes.
    El dorado se reserva para el logo, líneas finas y la acción principal.
    ===================================================================== */
@@ -78,7 +78,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; 
 .main-nav { display: flex; gap: 30px; font-size: 15px; }
 .main-nav a { padding: 10px 0; }
 .main-nav a:hover, .site-header .icon-btn:hover { color: var(--gold); }
-.brand img { width: 218px; transition: opacity .35s; }
+.brand img { width: auto; height: 50px; transition: opacity .35s; }
 .at-top .brand { pointer-events: none; }
 .at-top .brand img { opacity: 0; }
 .at-top .brand:focus-visible img { opacity: 1; }
@@ -88,13 +88,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; 
 /* ---------- Portada ---------- */
 .hero { background: #020202; color: var(--on-black); text-align: center; padding: 0 var(--gutter) clamp(48px, 7vh, 84px); overflow: hidden; }
 .hero-logo { display: flex; justify-content: center; }
-.hero-logo img {
-  height: clamp(300px, 54vh, 600px); width: auto; max-width: none; flex: none;
-  /* los bordes de la foto se funden con el negro de la página */
-  -webkit-mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent), linear-gradient(transparent, #000 14%, #000 91%, transparent);
-  -webkit-mask-composite: source-in;
-  mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent) intersect, linear-gradient(transparent, #000 14%, #000 91%, transparent);
-}
+.hero-logo img { width: min(520px, 76vw); height: auto; margin: clamp(56px, 10vh, 110px) 0 clamp(28px, 5vh, 48px); }
 .hero h1 { margin-top: 10px; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.15; }
 .hero-copy p { max-width: 50ch; margin: 14px auto 0; color: var(--on-black-muted); }
 .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
@@ -208,7 +202,7 @@ select, .field input, .price-range input { height: 44px; border: 1px solid var(-
 .contact p { color: var(--muted); margin: 12px 0 26px; }
 .contact .contact-number { margin: 16px 0 0; color: var(--ink); font-variant-numeric: tabular-nums; }
 .site-footer { background: var(--black); color: var(--on-black-muted); padding: 64px var(--gutter) 34px; display: grid; justify-items: center; gap: 34px; font-size: 15px; }
-.site-footer img { width: 230px; }
+.site-footer img { width: 190px; height: auto; }
 .site-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 30px; color: var(--on-black); }
 .site-footer nav a { padding: 8px 0; }
 .site-footer nav a:hover { color: var(--gold); }
@@ -295,7 +289,7 @@ select, .field input, .price-range input { height: 44px; border: 1px solid var(-
   :root { --header-h: 68px; }
   .menu-toggle { display: inline-grid; margin-left: -12px; justify-self: start; }
   .header-inner { gap: 8px; }
-  .brand img { width: clamp(128px, 40vw, 180px); }
+  .brand img { height: 42px; }
   #search-shortcut { display: none; }
   .main-nav { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--black); padding: 4px var(--gutter) 20px; visibility: hidden; opacity: 0; transition: opacity .2s, visibility .2s; }
   .main-nav a { font: 400 24px var(--display); padding: 14px 0; border-bottom: 1px solid #24211d; }
@@ -314,11 +308,7 @@ select, .field input, .price-range input { height: 44px; border: 1px solid var(-
   .pm-related { padding: 10px 22px 32px; }
 }
 @media (max-width: 700px) {
-  .hero-logo img {
-    height: auto; width: min(100vw, 460px);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 6%, #000 94%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 6%, #000 94%, transparent);
-  }
+  .hero-logo img { width: 78vw; margin: 44px 0 26px; }
   .hero-cta .btn { flex: 1 1 100%; }
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 12px; }
   .product-rail, .niche .product-rail { grid-auto-columns: 66%; gap: 12px; }
